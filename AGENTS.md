@@ -6,20 +6,20 @@ This repository **is** the skill package. `SKILL.md` at the root is the entry po
 
 ```text
 .
-├── SKILL.md                             # resident entry: trust pyramid, principles, loops, Reference Map
+├── SKILL.md                             # default development path and Reference Map
 ├── agents/openai.yaml                   # Codex entry metadata
 ├── references/                          # 12 stage/topic docs (including 01c-01e conditional overlays)
-│   ├── 00-router.md                     # resident: intent vs action, repo_guard CLI, routing, pstack dispatch, stop rules
-│   ├── 01-intent-and-invariants.md      # 1-page intent + Frontier Grill + GLOSSARY, candor/prototype, vertical slices (WIP=1)
-│   ├── 01a-stack-and-architecture.md    # scope gate, stack scorecard + AI fit, deep modules, root ARCHITECTURE.md
-│   ├── 01b-dataflow-and-contracts.md    # state SSOT table, dataflow diagrams, code-level contracts, bounds, --check-arch handoff
+│   ├── 00-router.md                     # on-demand routing, existing guardrails, stop rules
+│   ├── 01-intent-and-invariants.md      # observable outcomes, optional intent template, existing repositories
+│   ├── 01a-stack-and-architecture.md    # stack decisions and module boundaries
+│   ├── 01b-dataflow-and-contracts.md    # data ownership, contracts and optional --check-arch package
 │   ├── 01c-distributed-and-sync.md      # conditional: multi-store outbox, idempotency keys, fencing tokens, expand-contract
 │   ├── 01d-high-assurance-bounds.md     # conditional: ledger conservation, paired assertions, static caps, deterministic seams
 │   ├── 01e-client-state-flow.md         # conditional: 4-bucket client state de-complecting, pure reducers, optimistic rollback
 │   ├── 02-codebase-guardrails.md        # directory context, reader-load/domain-modeling, anti-hardcoding, clean_scopes, escape hatches
 │   ├── 03-verification-and-artifacts.md # Feature Map / verify_skill, scenario verify_cli, bug-fix/perf/forensics/visual-parity/hillclimb, PBT/TLA+
-│   ├── 04-correction-and-gardening.md   # inverse pyramid correction, /correct + /reflect + /recall, attack-the-premise, parking-lot, AGENTS diet
-│   ├── 05-outer-loop-factory.md         # L0-L3 maturity ladder, clean_scopes L2 promotion, bugbot-triage, unslop, blinded eval, irreversible gates
+│   ├── 04-correction-and-gardening.md   # recurrence, legacy baselines and AGENTS.md
+│   ├── 05-outer-loop-factory.md         # automation scope, approvals and optional evaluations
 │   └── 06-repo-guard-contract.md        # .guardrails/ schema (project_kind, clean_scopes), --check-arch, repo_guard.py CLI, v1 migration
 ├── scripts/
 │   ├── check_consistency.py             # validates this repository and vendor/pstack/
@@ -35,7 +35,7 @@ This repository **is** the skill package. `SKILL.md` at the root is the entry po
 Each rule has one authoritative file and other files point at it:
 - Comment & escape-hatch policy: `02-codebase-guardrails.md`
 - Behavioral artifact & freshness gates: `03-verification-and-artifacts.md`
-- Inverse-pyramid correction ladder: `04-correction-and-gardening.md`
+- Correction and legacy baselines: `04-correction-and-gardening.md`
 - `L0`–`L3` trust ladder & automation gates: `05-outer-loop-factory.md`
 
 ## Build, Test, and Development Commands

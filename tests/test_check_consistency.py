@@ -213,7 +213,7 @@ class CheckConsistencyTests(unittest.TestCase):
         self.assertTrue(any("07-extra.md is not listed in the Reference Map" in e for e in found), found)
 
     def test_single_authority_phrases_cannot_be_pasted_elsewhere_or_dropped(self):
-        self.write(ROUTER, self.read(ROUTER) + "\n- 提醒：默认禁止解释 workaround 的注释。\n")
+        self.write(ROUTER, self.read(ROUTER) + "\n- 提醒：不得用 lint-disable、noqa 或 @ts-ignore 绕过检查。\n")
         found = self.assert_error("00-router.md restates 注释与逃生舱策略")
         self.assertTrue(any("references/02-codebase-guardrails.md" in e for e in found), found)
 
@@ -319,7 +319,7 @@ PINNED_REFERENCE_BUDGET = 12_000
 PINNED_BUDGET_WARN = 0.90
 
 WHY_THE_BUDGETS_HOLD = """
-SKILL.md and 00-router.md are loaded at the start of every turn; references
+SKILL.md is the default entry. The router and topic guides
 01-06 are loaded one at a time on demand. Raising a budget to absorb prose
 instead of keeping docs lean erodes context discipline across every future
 session. Change both files together with rationale if a budget truly changes.

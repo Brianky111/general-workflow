@@ -1,6 +1,6 @@
 # 仓库护栏契约与校验脚本
 
-本工作流只在目标仓库根目录保留极轻的 `.guardrails/` 目录，让随 skill 分发的 `scripts/repo_guard.py` 在任意会话用确定性脚本核验代码库护栏、净土目录、反伪造校验与新鲜度。
+仅在项目已启用或明确需要 `.guardrails/` 时使用本契约。`scripts/repo_guard.py` 随技能分发，负责校验配置、源码规则和验证记录。
 
 ## .guardrails/ 目录布局
 
@@ -11,7 +11,7 @@
   verification.md    # 行为验证产物台账（起步层可选；非起步层必填）：Feature | Command | Observed | Artifact | Commit
 ```
 
-三份文件随源码进 Git，不建 `slices/` 锁文件。采用分片 `verify_skill` 时不再保留重复的 `.guardrails/feature-map.md`。
+配置和功能地图随源码进 Git。常规台账可随仓维护；启用 `--check-head` 时按 `03-verification-and-artifacts.md` 在 CI 生成当前提交的记录。采用分片 `verify_skill` 时由它维护功能地图。
 
 ## config.json 契约
 
@@ -128,8 +128,7 @@ python "<skill绝对路径>/scripts/repo_guard.py" --root "<目标项目绝对�
 ## 检查边界
 
 - **轻量启发式边界**：`--scan`/`--init`、`forbidden_primitives`、`anti_patterns`、`boundary_rules` 与 `classify_fake_verify_cli` 均属零依赖轻量分析；复杂 monorepo、路径别名、语义级单实现空壳或跨进程业务误用仍须交由原生编译器/Linter、`/architect` 与产物审查接管。
-- **语义注释与历史挖掘**：词表规则抓不住委婉借口注释，也查不到聊天里的口头纠错，需配合 `vendor/pstack/skills/no-comments/SKILL.md`、`correct/SKILL.md`、`reflect/SKILL.md` 与 `recall/SKILL.md`。
-- **产物仅证“跑过且非空”**：文件非空与退出 `0` 不代表体验满意，意图与体感由人（或双盲 `eval` / 独立 Verifier）把关。
+- **记录校验范围**：本地文件检查存在及非空，URL 只检查格式。`--run-check` 只执行 `check_command`，场景是否跑过、结果是否符合需求须另行核对。
 
 ## 契约门禁
 

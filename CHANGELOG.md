@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Simplified daily development to observable outcomes, minimal implementation and risk-based verification. Existing project gates still apply.
+- Made routing, written architecture packages, guardrail adoption, specialized playbooks and comparative evaluations opt-in. Replaced fixed iteration and abstraction counts with task-specific guidance.
+- Aligned the agent prompt and consistency checks with the shorter guides. Clarified scenario execution and CI evidence for `--check-head`.
+
 ## 2.5.2 - 2026-11-23
 
 Locked the strict requirement-driven development sequence (`需求 → 接口 → 测试 → 实现`) and aligned `poteto-review` Mode A:

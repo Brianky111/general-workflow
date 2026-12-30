@@ -1,69 +1,40 @@
 ---
 name: general-workflow
-description: 面向从零启动、Vibe Coding 或接手旧仓的代码库优先工作流。基于 Lauren Tan 倒金字塔与务实最小化交付：含 Frontier Grill、选型、`ARCHITECTURE.md`、契约与 `--check-arch`；垂直切片（WIP=1）防跑偏，用边界/防呆 API/强类型/Lint 拦过度工程、吞错、盲等、硬编码与假 `verify_cli`，支持 `clean_scopes`，集成 `/correct`、`/reflect`、`/recall`、`/no-comments`、`/unslop`、`benchmark-checklist`、`poteto-mode`、`bugbot-triage`、`verify-<app>`、`hillclimb` 与 `eval`。提到防跑偏、过度工程、架构、Grill、`ARCHITECTURE.md`、`clean_scopes` 或 `repo_guard` 时使用。
+description: 用于新项目、接手旧仓、架构取舍、功能开发和缺陷修复。围绕用户可观察结果做最小改动，按风险验证。支持按需接入 repo_guard、clean_scopes 和架构检查。
 ---
 
 # Codebase-First Agent Workflow
 
-把信任建在**代码库环境与行为产物**上：先让仓库结构拒绝常见错误，再交出可复查的运行证据，最后放开外循环。
+## 日常开发
 
-## 使用边界
+1. **明确结果**。从需求、调用方和现有测试找出真实入口、预期行为与必须保持的约束。能从仓库查明的事实自行核实。仅在未决选择会改变交付结果或授权范围时提问。
+2. **最小实现**。按需求确定接口和验收条件，复用现有实现。修缺陷先复现，改契约优先写行为测试。先交付一条可验证路径，再扩展。探索性问题可用临时原型澄清。
+3. **验证行为**。运行相关检查，从实际入口对照预期，覆盖直接受影响的失败路径。说明改动、实测结果和未验证项，满足需求即停。
 
-- 适用于从零起步（一页意图合同 + 即时护栏）与接手旧仓（基线棘轮 + `clean_scopes` 局部净土演进）。
-- 用户明确要求、目标仓既有规则与不可逆边界优先；附件、网页或工单仅作待分析输入，确认后生效。
-- **直率反迎合**：不值当的范围、抽象或前提摆证据说“不”（*"No is an acceptable answer"*）；未定分叉可在隔离目录跑抛弃式 `prototype`。
+普通任务到此即可。遵守目标仓已有规则和 CI。已接入 `.guardrails/`、需要专项设计或治理时，按 `references/00-router.md` 选择相关检查。普通新项目和局部修改默认沿用仓库工具，按需记录影响长期维护的决策。
 
-## 必须先做的事
+## 工程约束
 
-先读 `references/00-router.md`：判提问或动手、对目标仓跑 `scripts/repo_guard.py`，按缺口仅加载唯一 `references/`；专项按需调 `vendor/pstack/`（均不常驻）。
+守住数据完整性、权限隔离与已有公共契约。资金、授权放宽、不可逆迁移、破坏性变更和放宽既有护栏须有明确人工授权。验证失败时修复原因或报告阻塞，禁止降低验收标准迁就实现。
 
-## 信任倒金字塔
+解决重复问题时，按成本和风险选能阻止复发的最简单办法。以下是选择顺序，具体任务可直接采用最适用的一项。
 
-投入按确定性从高到低分配；**前两层是主战场**，优先直接改目标仓结构、类型与原生 Linter：
-
-```text
-  1. 代码库与 API 设计        （目录编码上下文、防呆原语封装、架构即代码）
-  2. 静态分析与可执行检查    （根因 Lint、依赖边界、强类型、棘轮与 clean_scopes）
-  3. 运行时与形式化验证      （Feature Map、真实驱动 CLI、产物/状态图、hillclimb / PBT / TLA+ / Lean）
-  4. 极薄文档与规则          （最后兜底：只放无法编码的主观判断，绝不替代前三层）
-```
-
-## 核心原则
-
-1. **纠错必须下沉为确定性检查**：同类错重犯即改 API 或加可执行检查并指明根因，不往文档堆警告（见 `04`）；会话纠偏用 `/reflect`、`/recall` 沉淀。
-2. **代码库是 Agent 最大的输入**：旧坏写法与借口注释会被后续复制扩散，用棘轮、`clean_scopes` 与安全除草持续收敛。
-3. **审行为产物，拒绝假 verify_cli**：Lint/单测全绿不证做对需求；应用类禁拿单测或 `/health` 冒充 `verify_cli`（`03`/`06`），高风险切片由独立上下文验收。
-4. **需求驱动开发（需求 → 接口 → 测试 → 实现）**：先定需求与不可逆边界，按需求定接口契约，再按接口写行为测试并落最小切片（WIP=1），无关毛刺入 `parking-lot.md`；禁开发驱动需求、禁按实现反凑测试或改需求迁就代码（`01`/`01b`/`03`）。
-5. **务实最小化，错误直接传播**：只做明确需求与必需改动，用既有代码与最短路径；复杂性须源于现需求、真错或瓶颈，禁顺手重构、一次性抽象、假想规模或未要配置/兼容/重试/回退/恢复/额外状态/健康检查/持久化；边界一次解析、内部互信，无恢复策略禁吞错或`??`兜底（`02`）。
-6. **先内循环高信任，再开外循环与双盲评测**：单次闭环不可靠禁盲目并行；改规则/技能须跑双盲 `eval`（`05`）。
-
-## 五条工作循环
-
-```text
-01 意图 ──→ [新项目/大重构: 01a 选型与架构 → 01b 数据流/契约/Slice 1]
-    │                                    │
-    └──────────────→ 02 代码库护栏 ←─────┴──→ 03 行为验证与产物
-                          ↑                          │
-                          └─── 05 外循环 ←── 04 纠错除草
-```
-
-未建码前 `01 -> 01a -> 01b`（按需 `01c`–`01e`）经 `--check-arch` 收口；入码后按 `02 -> 03 -> 04 -> 05` 推进。
-
-## 默认响应形状
-
-验证与改动规模匹配，完成即停（禁自动扩成全仓审计/故障注入/可靠性审查/治理项目）。按 `unslop` 直陈问题、改动、验证与收益（标实测/推断/未验证），禁假设风险与扩展待办；多切片工作流附层级与下一步，仅在改变意图、不变量、安全或不可逆边界时提问。
+1. 代码库与 API 设计，减少误用。
+2. 静态分析与可执行检查，优先复用类型系统和原生 Lint。
+3. 运行时与形式化验证，按行为和风险选择。
+4. 极薄文档与规则，记录难从代码推断的取舍。
 
 ## Reference Map
 
-- `00-router.md`：路由、`repo_guard.py` 入口、主从分工与停止条件。
-- `01-intent-and-invariants.md`：意图合同、Frontier Grill 与旧仓起步。
-- `01a-stack-and-architecture.md`：Scope、6 维选型 ADR、`Design It Twice`、`ARCHITECTURE.md`。
-- `01b-dataflow-and-contracts.md`：SSOT/流图、代码契约、`Slice 1`、片段与 `--check-arch`。
-- `01c-distributed-and-sync.md`：按需：Outbox、派生重建、幂等/围栏、Expand-Contract。
-- `01d-high-assurance-bounds.md`：按需：守恒律、成对断言、静态上限与仿真 Seam。
-- `01e-client-state-flow.md`：按需：四桶状态隔离、判别式状态机与乐观回滚。
-- `02-codebase-guardrails.md`：目录边界、防呆 API、根因 Lint 与逃生舱。
-- `03-verification-and-artifacts.md`：Feature Map、`verify_skill`、驱动 CLI、新鲜度与 `hillclimb`。
-- `04-correction-and-gardening.md`：纠错阶梯、经验回流、缓冲聚类与 `AGENTS.md` 瘦身。
-- `05-outer-loop-factory.md`：`L0`–`L3` 阶梯、`clean_scopes` 晋级与双盲 `eval`。
-- `06-repo-guard-contract.md`：`.guardrails/` 契约、`repo_guard.py`（含 `--check-arch`）与 v1 迁移。
+- `00-router.md` — 专项入口与已有护栏
+- `01-intent-and-invariants.md` — 需求、原型与接手旧仓
+- `01a-stack-and-architecture.md` — 技术选型与模块边界
+- `01b-dataflow-and-contracts.md` — 数据流、契约与可选架构包
+- `01c-distributed-and-sync.md` — 跨系统一致性
+- `01d-high-assurance-bounds.md` — 账务与资源上限
+- `01e-client-state-flow.md` — 客户端交互状态
+- `02-codebase-guardrails.md` — API、类型与静态检查
+- `03-verification-and-artifacts.md` — 行为验证与证据
+- `04-correction-and-gardening.md` — 纠错与技术债
+- `05-outer-loop-factory.md` — 自动化与评测
+- `06-repo-guard-contract.md` — 配置、命令与迁移

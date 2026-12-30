@@ -84,140 +84,70 @@ FRONTMATTER_FIELD = re.compile(r"(?m)^([a-z][a-z0-9_-]*):\s*(.+?)\s*$")
 
 POLICY_ANCHORS: dict[str, tuple[str, ...]] = {
     "SKILL.md": (
-        "## 使用边界",
-        "## 必须先做的事",
-        "## 信任倒金字塔",
-        "1. 代码库与 API 设计",
-        "2. 静态分析与可执行检查",
-        "3. 运行时与形式化验证",
-        "4. 极薄文档与规则",
-        "## 核心原则",
-        "需求驱动开发",
-        "务实最小化",
-        "## 五条工作循环",
-        "## 默认响应形状",
-        "验证与改动规模匹配",
+        "## 日常开发",
+        "## 工程约束",
         "00-router.md",
     ),
     "00-router.md": (
-        "## 第一次判断",
-        '--root "<目标项目绝对路径>" --json',
+        "## 已接入护栏的仓库",
         "legacy_v1",
-        "## 信任层级（L0–L3）",
-        "## 路由表",
-        "01a-stack-and-architecture.md",
-        "01b-dataflow-and-contracts.md",
+        "## 专项入口",
         "--check-arch",
-        "## 内置 pstack 专项技能调度",
-        "reflect",
-        "recall",
-        "unslop",
-        "benchmark-checklist",
-        "bug-fix.md",
-        "perf-issue.md",
-        "refactoring.md",
-        "prototype.md",
-        "bugbot-triage.md",
-        "eval.md",
-        "hillclimb.md",
         "## 全局停止条件",
     ),
     "01-intent-and-invariants.md": (
-        "## 为什么只留一页意图合同",
-        "需求驱动开发",
-        "## 意图与不变量模板",
+        "## 确认需求",
+        "## 交付可验证的增量",
+        "## 接手已有仓库",
+        "## 可选意图模板",
         "configurable_params",
-        "## 前沿追问法（Frontier Grill）",
-        "GLOSSARY.md",
-        "01a-stack-and-architecture.md",
-        "## 垂直可演示切片与决策分工",
-        "## 接手已有仓库（Brownfield 起步）",
-        "--init",
-        "max_allowed",
-        "## 意图门禁",
     ),
     "01a-stack-and-architecture.md": (
-        "## 架构规划入口闸（Scope Challenge）",
-        "## 技术栈选型计分卡（Stack Scorecard）",
-        "## 系统级 Design It Twice 与深模块切分",
-        "## 根目录 ARCHITECTURE.md 规范",
-        "01c-distributed-and-sync.md",
-        "01d-high-assurance-bounds.md",
-        "01e-client-state-flow.md",
-        "## 选型与拓扑门禁",
+        "## 何时做设计",
+        "## 模块与数据",
+        "## 按风险查阅",
     ),
     "01b-dataflow-and-contracts.md": (
-        "## 状态所有权与数据流图（docs/arch/dataflow.md）",
-        "## 代码级 API 与 Schema 契约（docs/arch/contracts.md）",
-        "## 失败模式与静态上限矩阵",
-        "## 垂直切片队列与两阶段无死锁交接",
+        "## 默认做法",
+        "## 完整架构包（按需）",
         "--check-arch",
-        "## 契约与移交门禁",
     ),
     "01c-distributed-and-sync.md": (
-        "## 触发信号与退回条件",
-        "## 单一真相源与禁裸双写",
-        "## 幂等键、租约令牌与乱序容错",
-        "## 分布式深化门禁",
+        "## 写入与副作用",
+        "## 重放与并发",
     ),
     "01d-high-assurance-bounds.md": (
-        "## 触发信号与防教条边界",
-        "## 守恒定律与读写边界成对断言",
-        "## 全链路显式资源封顶与背压",
-        "## 高可靠深化门禁",
+        "## 守恒与完整性",
+        "## 资源上限与重放",
     ),
     "01e-client-state-flow.md": (
-        "## 触发信号",
-        "## 四类客户端状态严禁混仓（解交织）",
-        "## 纯函数状态机与乐观回滚语义",
-        "## 客户端状态门禁",
+        "## 状态归属",
+        "## 异步交互",
     ),
     "02-codebase-guardrails.md": (
-        "## 目录即上下文",
-        "## 业务层禁用高分寸感原语",
-        "## 反过度工程、反防御性吞错与反硬编码",
-        "边界一次解析，内部完全信任",
-        "无明确恢复策略时让错误直接传播",
-        "principle-minimize-reader-load",
-        "mock-in-prod",
-        "file_limits",
-        "## 根因导向的自定义 Lint",
+        "## API 与模块边界",
+        "## 错误与配置",
+        "## 新增检查",
         "## 注释与逃生舱策略",
-        "## 护栏门禁",
     ),
     "03-verification-and-artifacts.md": (
-        "## 为什么审行为产物而不是逐行审 diff",
-        "需求驱动开发",
-        "验证与改动规模匹配",
-        "## 用户视角 Feature Map",
-        "## 复用型验证 CLI 与调试通道",
-        "project_kind",
-        "benchmark-checklist",
-        "hillclimb.md",
+        "## 按改动选择证据",
+        "## 已有护栏的项目",
+        "verify_cli",
+        "--run-check",
         "## 行为产物与新鲜度门禁",
-        "## 深度验证：PBT 与形式化验证",
-        "## 验证门禁",
+        "--check-head",
     ),
     "04-correction-and-gardening.md": (
-        "## 倒金字塔纠错阶梯",
-        "## 历史错误聚类与旧错例证伪（/correct 闭环）",
-        "reflect",
-        "## 反深潜熔断与停放区（Anti-Rabbit-Hole）",
-        "principle-attack-the-premise",
-        "parking-lot.md",
-        "## 主动除草与棘轮协议",
+        "## 选择纠错方式",
+        "## 存量治理",
         "## AGENTS.md 瘦身规则",
-        "## 除草门禁",
     ),
     "05-outer-loop-factory.md": (
-        "## 先内循环，再外循环",
         "## 成熟度阶梯（L0–L3）",
         "clean_scopes",
-        "bugbot-triage.md",
-        "eval.md",
-        "## 不可逆边界的永久人工门禁",
-        "## 真实质量指标（不只看 PR 数量）",
-        "## 外循环门禁",
+        "## 合入门禁",
+        "## 评测与反馈",
     ),
     "06-repo-guard-contract.md": (
         "## .guardrails/ 目录布局",
@@ -239,45 +169,11 @@ POLICY_ANCHORS: dict[str, tuple[str, ...]] = {
     ),
 }
 
-EXCLUSIVE_PHRASES: dict[str, tuple[str, tuple[str, ...]]] = {
-    "02-codebase-guardrails.md": (
-        "注释与逃生舱策略",
-        (
-            "默认禁止解释 workaround 的注释",
-            "99% 的解释性注释只会过时并成为坏样例的通行证",
-            "不得用 lint-disable、noqa 或 @ts-ignore 绕过检查",
-            "注释不是可执行约束，能写成类型、API 或 lint 就删掉注释",
-        ),
-    ),
-    "03-verification-and-artifacts.md": (
-        "行为产物与新鲜度门禁",
-        (
-            "每条核心验证必须产出可复查的行为产物",
-            "视觉或复杂交互优先交录屏、截图或用户视角状态图",
-            "验证记录必须锚定不可变 commit，代码改动后旧绿灯即失效",
-            "禁止用 HEAD、main 或 later 冒充验证锚点",
-        ),
-    ),
-    "04-correction-and-gardening.md": (
-        "倒金字塔纠错阶梯",
-        (
-            "纠错按倒金字塔从上到下尝试，最后才写 AGENTS.md",
-            "第一步：收窄或重写 API，让错误写法在结构上不可表达",
-            "第二步：加一条带根因修复提示的静态检查或依赖规则",
-            "第三步：清理仓库里同源旧坏样例，阻止后续 Agent 模仿",
-            "第四步：补运行时验证、PBT 或形式化不变量",
-            "第五步：只有无法编码的主观判断才写入极简 AGENTS.md",
-        ),
-    ),
-    "05-outer-loop-factory.md": (
-        "外循环成熟度阶梯",
-        (
-            "L0 低信任：尚未建成确定性护栏，禁止并行多 Agent 与自动合入",
-            "L1 产物审查内循环：确定性检查全绿且核心功能具备 Feature Map 与行为产物，人工审产物不逐行审 diff",
-            "L2 发版探索外循环：逃生舱清零后，发版或合入后自动启动探索 Agent 模拟真实用户 Fuzz 并提附带录屏的修复 PR",
-            "L3 高信任自动合入：验证必须锚定当前 HEAD，低风险产品修复按规则自动合入，不可逆边界仍保留人工门禁",
-        ),
-    ),
+EXCLUSIVE_PHRASES = {
+    "02-codebase-guardrails.md": ("注释与逃生舱策略", "不得用 lint-disable、noqa 或 @ts-ignore 绕过检查"),
+    "03-verification-and-artifacts.md": ("行为产物与新鲜度门禁", "禁止用 HEAD、main 或 later 冒充验证锚点"),
+    "04-correction-and-gardening.md": ("纠错方式", "## 选择纠错方式"),
+    "05-outer-loop-factory.md": ("自动化合入", "配置级别本身不授予合入权限"),
 }
 
 TRUST_LADDER_OWNER = "05-outer-loop-factory.md"
@@ -494,21 +390,12 @@ def check_policy_anchors(texts: dict[str, str], errors: list[str]) -> None:
 
 def check_single_authority(texts: dict[str, str], errors: list[str]) -> None:
     """Each single-authority rule stays in its owning file and is not pasted elsewhere."""
-    for owner, (rule, phrases) in EXCLUSIVE_PHRASES.items():
-        for phrase in phrases:
-            if phrase not in texts.get(owner, ""):
-                errors.append(
-                    f"{owner} no longer contains the {rule} wording this checker "
-                    f"holds as single-authority: {phrase}; move the rule back, or "
-                    "update the exclusive-phrase table to the new wording"
-                )
-            for source, text in texts.items():
-                if source != owner and phrase in text:
-                    errors.append(
-                        f"{source} restates {rule}: {phrase}; the single authority "
-                        f"for this rule is references/{owner}, so point at "
-                        f"{owner} here instead of copying the rule"
-                    )
+    for owner, (rule, phrase) in EXCLUSIVE_PHRASES.items():
+        if phrase not in texts.get(owner, ""):
+            errors.append(f"{owner} no longer contains the {rule} wording: {phrase}")
+        for source, text in texts.items():
+            if source != owner and phrase in text:
+                errors.append(f"{source} restates {rule}: {phrase}; refer to references/{owner}")
 
 
 def check_restated_trust_ladder(texts: dict[str, str], errors: list[str]) -> None:
